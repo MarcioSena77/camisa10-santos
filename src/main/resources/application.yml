@@ -1,0 +1,11 @@
+﻿spring:
+  application:
+    name: camisa10-santos
+  datasource:
+    url: jdbc:postgresql://127.0.0.1:5432/camisa10_santos
+    username: postgres
+    password: sua_senha_aqui
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema.sql

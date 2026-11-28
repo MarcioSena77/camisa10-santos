@@ -1,0 +1,21 @@
+﻿CREATE TABLE IF NOT EXISTS torcedor (
+    id SERIAL PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    cpf VARCHAR(11) NOT NULL,
+    logradouro VARCHAR(120) NOT NULL,
+    cep VARCHAR(20) NOT NULL,
+    estado VARCHAR(5) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS interacao_torcedor (
+    id SERIAL PRIMARY KEY,
+    nome_torcedor VARCHAR(100) NOT NULL,
+    mensagem VARCHAR(255) NOT NULL
+);
+
+CREATE TABLE IF NOT EXISTS produto_loja (
+    id SERIAL PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL,
+    preco NUMERIC(10, 2) NOT NULL,
+    tipo VARCHAR(30) NOT NULL
+);

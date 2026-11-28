@@ -1,0 +1,22 @@
+﻿body {
+    font-family: Arial, sans-serif;
+    margin: 24px;
+}
+
+h1 {
+    color: blue;
+}
+
+nav ul {
+    list-style: none;
+    padding: 0;
+}
+
+nav li {
+    display: inline-block;
+    margin-right: 16px;
+}
+
+section {
+    margin-top: 20px;
+}

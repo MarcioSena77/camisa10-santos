@@ -1,0 +1,64 @@
+﻿<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Camisa 10 - Santos | Pagina Principal</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/menu.js}"></script>
+</head>
+<body>
+    <h1>Associacao de Torcedores Camisa 10 (Santos)</h1>
+
+    <img th:src="@{/img/escudo-camisa10.png}" alt="Escudo Camisa 10 Santos" width="120">
+
+    <nav>
+        <ul>
+            <li><a th:href="@{/}">Pagina Principal (Relacionamento e E-commerce)</a></li>
+            <li><a th:href="@{/p1}">Pagina P1 (Cadastro de Torcedores)</a></li>
+        </ul>
+    </nav>
+
+    <button type="button" onclick="ola()">ola</button>
+
+    <section>
+        <h2>Relacionamento com o Cliente / Torcedor</h2>
+        <form th:action="@{/relacionamento/interagir}" method="post">
+            <input type="text" name="nomeTorcedor" placeholder="Nome do torcedor" required>
+            <input type="text" name="mensagem" placeholder="Mensagem, duvida ou caravana" required>
+            <button type="submit">Registrar Interacao</button>
+        </form>
+
+        <h3>Interacoes Registradas</h3>
+        <ul>
+            <li th:each="item : ${interacoes}">
+                <strong th:text="${item['nome_torcedor']}">Torcedor</strong>:
+                <span th:text="${item['mensagem']}">Mensagem</span>
+            </li>
+        </ul>
+    </section>
+
+    <section>
+        <h2>E-commerce Camisa 10</h2>
+        <form th:action="@{/ecommerce/adicionar}" method="post">
+            <input type="text" name="nome" placeholder="Nome do produto" required>
+            <input type="number" step="0.01" name="preco" placeholder="Preco" required>
+            <select name="tipo">
+                <option th:each="t : ${tiposProduto}" th:value="${t}" th:text="${t}">TIPO</option>
+            </select>
+            <button type="submit">Adicionar Produto</button>
+        </form>
+
+        <h3>Produtos no Carrinho</h3>
+        <ul>
+            <li th:each="p : ${produtos}">
+                <span th:text="${p.nome}">Produto</span> |
+                <span th:text="${p.tipo}">Tipo</span> |
+                R$ <span th:text="${#numbers.formatDecimal(p.preco, 1, 2)}">0,00</span>
+            </li>
+        </ul>
+
+        <p><strong>Total Geral:</strong> R$ <span th:text="${#numbers.formatDecimal(totalCarrinho, 1, 2)}">0,00</span></p>
+        <p><strong>Totais por Tipo:</strong> <span th:text="${totaisPorTipo}">{}</span></p>
+    </section>
+</body>
+</html>
