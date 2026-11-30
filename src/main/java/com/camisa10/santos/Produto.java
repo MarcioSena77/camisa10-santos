@@ -1,4 +1,4 @@
-﻿package com.camisa10.santos;
+package com.camisa10.santos;
 
 public class Produto {
     private String nome;
