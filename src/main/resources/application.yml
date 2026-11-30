@@ -1,4 +1,4 @@
-﻿spring:
+spring:
   application:
     name: camisa10-santos
   datasource:
