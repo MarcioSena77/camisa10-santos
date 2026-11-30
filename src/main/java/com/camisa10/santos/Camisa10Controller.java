@@ -22,7 +22,7 @@ public class Camisa10Controller {
 
     private void carregarProdutosDoBanco() {
         carrinho.getProdutos().clear();
-        List> linhas = jdbcTemplate.queryForList("SELECT nome, preco, tipo FROM produto_loja ORDER BY id");
+        List<Map<String, Object>> linhas = jdbcTemplate.queryForList("SELECT nome, preco, tipo FROM produto_loja ORDER BY id");
         for (Map<String, Object> linha : linhas) {
             String nome = (String) linha.get("nome");
             double preco = ((Number) linha.get("preco")).doubleValue();
@@ -34,9 +34,9 @@ public class Camisa10Controller {
     @GetMapping("/")
     public String index(Model model) {
         carregarProdutosDoBanco();
-        List> interacoes = jdbcTemplate.queryForList(
-                "SELECT nome_torcedor, mensagem FROM interacao_torcedor ORDER BY id DESC"
-        );
+        List<Map<String, Object>> interacoes = jdbcTemplate.queryForList(
+        "SELECT nome_torcedor, mensagem FROM interacao_torcedor ORDER BY id DESC"
+);
         model.addAttribute("produtos", carrinho.getProdutos());
         model.addAttribute("totalCarrinho", carrinho.calcularTotal());
         model.addAttribute("totaisPorTipo", carrinho.calcularTotalPorTipo());
@@ -47,9 +47,9 @@ public class Camisa10Controller {
 
     @GetMapping("/p1")
     public String p1(Model model) {
-        List> torcedores = jdbcTemplate.queryForList(
-                "SELECT nome, cpf, logradouro, cep, estado FROM torcedor ORDER BY id DESC"
-        );
+        List<Map<String, Object>> torcedores = jdbcTemplate.queryForList(
+        "SELECT nome, cpf, logradouro, cep, estado FROM torcedor ORDER BY id DESC"
+);
         model.addAttribute("torcedores", torcedores);
         model.addAttribute("estados", Estado.values());
         return "p1";
