@@ -2,63 +2,152 @@
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Camisa 10 - Santos | Pagina Principal</title>
     <link rel="stylesheet" th:href="@{/css/style.css}">
-    <script th:src="@{/js/menu.js}"></script>
+    <script th:src="@{/js/menu.js}" defer></script>
 </head>
 <body>
-    <h1>Associacao de Torcedores Camisa 10 (Santos)</h1>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand-left" th:href="@{/}">
+                <img th:src="@{/img/escudo-camisa10.png}" alt="Escudo Camisa 10 Santos">
+                <div>
+                    <span class="brand-name">Camisa 10 S.F.C.</span>
+                    <span class="brand-sub">Associacao de Torcedores · Santos</span>
+                </div>
+            </a>
 
-    <img th:src="@{/img/escudo-camisa10.png}" alt="Escudo Camisa 10 Santos" width="120">
+            <nav class="nav-center">
+                <ul>
+                    <li><a class="active" th:href="@{/}">Pagina Principal</a></li>
+                    <li><a href="#vitrine-blusas">Blusas &amp; Carrinho</a></li>
+                    <li><a th:href="@{/p1}">Cadastro de Torcedores (P1)</a></li>
+                </ul>
+            </nav>
 
-    <nav>
-        <ul>
-            <li><a th:href="@{/}">Pagina Principal (Relacionamento e E-commerce)</a></li>
-            <li><a th:href="@{/p1}">Pagina P1 (Cadastro de Torcedores)</a></li>
-        </ul>
-    </nav>
+            <div class="topbar-right">
+                <a class="site-badge-right" th:href="@{/}">Camisa 10 · Santos</a>
+            </div>
+        </div>
+    </header>
 
-    <button type="button" onclick="ola()">ola</button>
+    <section class="hero-dark">
+        <div class="hero-inner">
+            <div>
+                <div class="hero-kicker">ASSOCIACAO DE TORCEDORES CAMISA 10 · SANTOS</div>
+                <h1>Associacao de Torcedores Camisa 10</h1>
+                <p>Seja bem-vindo! Acompanhe as interacoes da torcida, registre mensagens de caravana e explore as blusas e itens da vitrine.</p>
+                <div class="hero-actions">
+                    <a class="btn btn-gold" href="#vitrine-blusas">Ver vitrine e carrinho</a>
+                    <a class="btn btn-outline" th:href="@{/p1}">Ir para Pagina P1</a>
+                </div>
+            </div>
 
-    <section>
-        <h2>Relacionamento com o Cliente / Torcedor</h2>
-        <form th:action="@{/relacionamento/interagir}" method="post">
-            <input type="text" name="nomeTorcedor" placeholder="Nome do torcedor" required>
-            <input type="text" name="mensagem" placeholder="Mensagem, duvida ou caravana" required>
-            <button type="submit">Registrar Interacao</button>
-        </form>
-
-        <h3>Interacoes Registradas</h3>
-        <ul>
-            <li th:each="item : ${interacoes}">
-                <strong th:text="${item['nome_torcedor']}">Torcedor</strong>:
-                <span th:text="${item['mensagem']}">Mensagem</span>
-            </li>
-        </ul>
+            <div class="highlight-box">
+                <div class="hero-kicker">RESUMO DO CARRINHO</div>
+                <h2>Total Geral: R$ <span th:text="${#numbers.formatDecimal(totalCarrinho, 1, 2)}">0,00</span></h2>
+                <p style="margin: 0 0 12px;">Totais por Tipo: <span th:text="${totaisPorTipo}">{}</span></p>
+                <span class="pill">Itens no carrinho: <strong th:text="${#lists.size(produtos)}">0</strong></span>
+            </div>
+        </div>
     </section>
 
-    <section>
-        <h2>E-commerce Camisa 10</h2>
-        <form th:action="@{/ecommerce/adicionar}" method="post">
-            <input type="text" name="nome" placeholder="Nome do produto" required>
-            <input type="number" step="0.01" name="preco" placeholder="Preco" required>
-            <select name="tipo">
-                <option th:each="t : ${tiposProduto}" th:value="${t}" th:text="${t}">TIPO</option>
-            </select>
-            <button type="submit">Adicionar Produto</button>
-        </form>
+    <main id="vitrine-blusas" class="section-wrap">
+        <div class="section-header">
+            <div>
+                <div class="section-kicker">VITRINE E PRODUTOS</div>
+                <h2>Blusas e itens no carrinho</h2>
+            </div>
+            <a class="detail-link" th:href="@{/p1}">Cadastro de Torcedores (P1) &rarr;</a>
+        </div>
 
-        <h3>Produtos no Carrinho</h3>
-        <ul>
-            <li th:each="p : ${produtos}">
-                <span th:text="${p.nome}">Produto</span> |
-                <span th:text="${p.tipo}">Tipo</span> |
-                R$ <span th:text="${#numbers.formatDecimal(p.preco, 1, 2)}">0,00</span>
-            </li>
-        </ul>
+        <div class="catalog-grid">
+            <article class="shirt-card" th:each="p : ${produtos}">
+                <div>
+                    <div class="shirt-media">
+                        <img th:src="@{/img/escudo-camisa10.png}" th:alt="${p.nome}">
+                        <span class="shirt-tag" th:text="${p.tipo}">TIPO</span>
+                    </div>
+                    <div class="shirt-body">
+                        <h3 class="shirt-title" th:text="${p.nome}">Produto</h3>
+                        <div class="shirt-pills">
+                            <span class="pill" th:text="${p.tipo}">Tipo</span>
+                            <span class="pill">Camisa 10</span>
+                        </div>
+                    </div>
+                </div>
 
-        <p><strong>Total Geral:</strong> R$ <span th:text="${#numbers.formatDecimal(totalCarrinho, 1, 2)}">0,00</span></p>
-        <p><strong>Totais por Tipo:</strong> <span th:text="${totaisPorTipo}">{}</span></p>
-    </section>
+                <div class="shirt-body" style="padding-top: 0;">
+                    <div class="shirt-footer">
+                        <div>
+                            <span class="price-label">PRECO</span>
+                            <span class="price-value">R$ <span th:text="${#numbers.formatDecimal(p.preco, 1, 2)}">0,00</span></span>
+                        </div>
+                        <a class="detail-link"
+                           th:href="@{/blusa(nome=${p.nome}, preco=${p.preco}, tipo=${p.tipo})}">
+                            Ver detalhes &rarr;
+                        </a>
+                    </div>
+                </div>
+            </article>
+        </div>
+
+        <div class="two-col-forms">
+            <section class="panel-card">
+                <h3>E-commerce Camisa 10</h3>
+                <form class="form-grid" th:action="@{/ecommerce/adicionar}" method="post">
+                    <input type="text" name="nome" placeholder="Nome do produto" required>
+                    <input type="number" step="0.01" name="preco" placeholder="Preco" required>
+                    <select name="tipo">
+                        <option th:each="t : ${tiposProduto}" th:value="${t}" th:text="${t}">TIPO</option>
+                    </select>
+                    <button class="btn btn-gold" type="submit">Adicionar Produto</button>
+                </form>
+
+                <ul class="clean-list">
+                    <li th:each="p : ${produtos}">
+                        <strong th:text="${p.nome}">Produto</strong> |
+                        <span th:text="${p.tipo}">Tipo</span> |
+                        R$ <span th:text="${#numbers.formatDecimal(p.preco, 1, 2)}">0,00</span>
+                    </li>
+                </ul>
+
+                <div style="margin-top: 14px; font-size: 14px;">
+                    <p style="margin: 4px 0;"><strong>Total Geral:</strong> R$ <span th:text="${#numbers.formatDecimal(totalCarrinho, 1, 2)}">0,00</span></p>
+                    <p style="margin: 4px 0;"><strong>Totais por Tipo:</strong> <span th:text="${totaisPorTipo}">{}</span></p>
+                </div>
+            </section>
+
+            <section class="panel-card">
+                <h3>Relacionamento com o Cliente / Torcedor</h3>
+                <form class="form-grid" th:action="@{/relacionamento/interagir}" method="post">
+                    <input type="text" name="nomeTorcedor" placeholder="Nome do torcedor" required>
+                    <input type="text" name="mensagem" placeholder="Mensagem, duvida ou caravana" required>
+                    <button class="btn btn-gold" type="submit">Registrar Interacao</button>
+                </form>
+
+                <h3 style="margin-top: 20px;">Interacoes Registradas</h3>
+                <ul class="clean-list">
+                    <li th:each="item : ${interacoes}">
+                        <strong th:text="${item['nome_torcedor']}">Torcedor</strong>:
+                        <span th:text="${item['mensagem']}">Mensagem</span>
+                    </li>
+                </ul>
+            </section>
+        </div>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <div>
+                <strong style="color: #ffffff;">Camisa 10 · Santos</strong> · Associacao de Torcedores
+            </div>
+            <div>
+                <a th:href="@{/}" style="color: #e5b824; text-decoration: none; margin-right: 14px;">Pagina Principal</a>
+                <a th:href="@{/p1}" style="color: #e5b824; text-decoration: none;">Pagina P1</a>
+            </div>
+        </div>
+    </footer>
 </body>
 </html>

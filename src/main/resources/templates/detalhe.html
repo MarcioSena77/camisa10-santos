@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title th:text="${'Camisa 10 | ' + nome}">Camisa 10 | Detalhe da Blusa</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <script th:src="@{/js/menu.js}" defer></script>
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar-inner">
+            <a class="brand-left" th:href="@{/}">
+                <img th:src="@{/img/escudo-camisa10.png}" alt="Escudo Camisa 10 Santos">
+                <div>
+                    <span class="brand-name">Camisa 10 S.F.C.</span>
+                    <span class="brand-sub">Detalhe da Peca</span>
+                </div>
+            </a>
+
+            <nav class="nav-center">
+                <ul>
+                    <li><a th:href="@{/}">Inicio</a></li>
+                    <li><a class="active" href="#detalhe-peca">Detalhe da Blusa</a></li>
+                    <li><a th:href="@{/p1}">Cadastro de Torcedores</a></li>
+                </ul>
+            </nav>
+
+            <div class="topbar-right">
+                <a class="site-badge-right" th:href="@{/}">Camisa 10 · Santos</a>
+            </div>
+        </div>
+    </header>
+
+    <main id="detalhe-peca" class="section-wrap">
+        <div class="product-detail-grid">
+            <div>
+                <div class="gallery-main">
+                    <span class="status-badge">&bull; Disponivel</span>
+                    <img id="fotoPrincipal" th:src="@{/img/escudo-camisa10.png}" th:alt="${nome}">
+                </div>
+
+                <div class="thumbs-row">
+                    <div class="thumb-box active" onclick="trocarFoto(this, '/img/escudo-camisa10.png')">
+                        <img th:src="@{/img/escudo-camisa10.png}" alt="Vista 1">
+                    </div>
+                    <div class="thumb-box" onclick="trocarFoto(this, '/img/escudo-camisa10.png')">
+                        <img th:src="@{/img/escudo-camisa10.png}" alt="Vista 2">
+                    </div>
+                    <div class="thumb-box" onclick="trocarFoto(this, '/img/escudo-camisa10.png')">
+                        <img th:src="@{/img/escudo-camisa10.png}" alt="Vista 3">
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <div class="detail-info-card">
+                    <div class="section-kicker" th:text="${tipo}">CATEGORIA</div>
+                    <h1 style="margin: 6px 0 8px; font-size: 28px;" th:text="${nome}">Blusa Oficial Camisa 10</h1>
+                    <div class="section-kicker">PRECO</div>
+                    <div class="detail-price-box">
+                        R$ <span th:text="${preco}">0,00</span>
+                    </div>
+
+                    <form class="detail-actions" th:action="@{/ecommerce/adicionar}" method="post">
+                        <input type="hidden" name="nome" th:value="${nome}">
+                        <input type="hidden" name="preco" th:value="${preco}">
+                        <input type="hidden" name="tipo" th:value="${tipo}">
+                        <button class="btn btn-gold" type="submit">Adicionar esta blusa ao carrinho</button>
+                        <a class="btn btn-outline" th:href="@{/}">Voltar ao catalogo</a>
+                    </form>
+                </div>
+
+                <div class="how-card-dark">
+                    <h3>Como funciona o pedido na Camisa 10</h3>
+                    <div class="how-step">
+                        <span class="num">1</span>
+                        <div><strong style="color: #fff;">Escolha a peca e o tamanho:</strong> Confira os detalhes da blusa e adicione ao carrinho.</div>
+                    </div>
+                    <div class="how-step">
+                        <span class="num">2</span>
+                        <div><strong style="color: #fff;">Combine com a associacao:</strong> Registre sua mensagem de caravana ou retirada em Santos.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script>
+        function trocarFoto(elemento, caminho) {
+            const img = document.getElementById("fotoPrincipal");
+            if (img) img.src = caminho;
+            document.querySelectorAll(".thumb-box").forEach(el => el.classList.remove("active"));
+            if (elemento) elemento.classList.add("active");
+        }
+    </script>
+</body>
+</html>

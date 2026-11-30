@@ -22,7 +22,9 @@ public class Camisa10Controller {
 
     private void carregarProdutosDoBanco() {
         carrinho.getProdutos().clear();
-        List<Map<String, Object>> linhas = jdbcTemplate.queryForList("SELECT nome, preco, tipo FROM produto_loja ORDER BY id");
+        List<Map<String, Object>> linhas = jdbcTemplate.queryForList(
+        "SELECT nome, preco, tipo FROM produto_loja ORDER BY id"
+        );
         for (Map<String, Object> linha : linhas) {
             String nome = (String) linha.get("nome");
             double preco = ((Number) linha.get("preco")).doubleValue();
@@ -34,7 +36,7 @@ public class Camisa10Controller {
     @GetMapping("/")
     public String index(Model model) {
         carregarProdutosDoBanco();
-        List<Map<String, Object>> interacoes = jdbcTemplate.queryForList(
+       List<Map<String, Object>> interacoes = jdbcTemplate.queryForList(
         "SELECT nome_torcedor, mensagem FROM interacao_torcedor ORDER BY id DESC"
 );
         model.addAttribute("produtos", carrinho.getProdutos());
@@ -53,6 +55,18 @@ public class Camisa10Controller {
         model.addAttribute("torcedores", torcedores);
         model.addAttribute("estados", Estado.values());
         return "p1";
+    }
+
+    @GetMapping("/blusa")
+    public String detalheBlusa(
+            @RequestParam(defaultValue = "Blusa Oficial Camisa 10") String nome,
+            @RequestParam(defaultValue = "129.90") String preco,
+            @RequestParam(defaultValue = "ELETRONICO") String tipo,
+            Model model) {
+        model.addAttribute("nome", nome);
+        model.addAttribute("preco", preco);
+        model.addAttribute("tipo", tipo);
+        return "detalhe";
     }
 
     @PostMapping("/relacionamento/interagir")
