@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 ﻿:root {
     --bg-dark: #111317;
     --bg-dark-card: #191d24;
@@ -13,8 +14,24 @@
     --border-dark: rgba(255, 255, 255, 0.1);
     --radius-md: 10px;
     --radius-lg: 14px;
+=======
+/* Camisa 10 - tema alvinegro */
+:root{
+  --preto:#000; --branco:#fff; --cinza-100:#f4f4f4; --cinza-300:#d4d4d4; --cinza-600:#595959;
+  --fonte-titulo:"Barlow Condensed","Arial Narrow",Impact,sans-serif;
+  --fonte-texto:"Barlow",system-ui,-apple-system,"Segoe UI",Arial,sans-serif;
+>>>>>>> bb79de8 (Implementa autenticacao por sessao, perfis, painel admin e fluxo de carrinho)
 }
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:84px}
+body{margin:0;font-family:var(--fonte-texto);color:var(--preto);background:var(--branco);line-height:1.6}
+h1,h2,h3{font-family:var(--fonte-titulo);line-height:1.05;margin:0 0 .6rem;letter-spacing:.01em}
+h2{font-size:2.2rem} h3{font-size:1.4rem;margin-top:1.8rem}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--preto);outline-offset:3px}
+.cabecalho :focus-visible{outline-color:var(--branco)}
 
+<<<<<<< HEAD
 * {
     box-sizing: border-box;
 }
@@ -549,3 +566,120 @@ footer.site-footer {
         grid-template-columns: 1fr;
     }
 }
+=======
+/* Header */
+.cabecalho{position:sticky;top:0;z-index:10;background:var(--preto);color:var(--branco);border-bottom:3px solid var(--branco)}
+.cabecalho-in{max-width:1100px;margin:0 auto;padding:.6rem 1.25rem;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:1rem}
+.marca{display:flex;align-items:center;gap:.7rem;text-decoration:none;font-family:var(--fonte-titulo);font-size:1.7rem;font-weight:700}
+.marca img{width:46px;height:46px;object-fit:contain;background:var(--branco);border-radius:50%;padding:3px}
+.marca-fallback{display:none;width:46px;height:46px;border-radius:50%;background:var(--branco);color:var(--preto);align-items:center;justify-content:center;font-weight:800}
+.marca.sem-imagem img{display:none} .marca.sem-imagem .marca-fallback{display:flex}
+.menu{display:flex;gap:1.6rem;justify-content:center}
+.menu a{text-decoration:none;font-weight:600;padding:.3rem 0;border-bottom:2px solid transparent}
+.menu a:hover{border-bottom-color:var(--branco)}
+.acoes{display:flex;gap:.6rem;justify-content:flex-end}
+
+/* Botões */
+.btn{display:inline-block;font:600 1rem var(--fonte-texto);padding:.55rem 1.1rem;border:2px solid var(--preto);background:var(--preto);color:var(--branco);cursor:pointer;text-decoration:none;border-radius:4px}
+.btn:hover{background:var(--branco);color:var(--preto)}
+.cabecalho .btn{border-color:var(--branco)}
+.cabecalho .btn:hover{background:var(--branco);color:var(--preto)}
+.cabecalho .btn-contorno{background:transparent;color:var(--branco)}
+.btn-contorno{background:var(--branco);color:var(--preto)}
+.btn-contorno:hover{background:var(--preto);color:var(--branco)}
+
+/* Hero: as listras da camisa */
+.hero{background:repeating-linear-gradient(90deg,var(--preto) 0 56px,var(--branco) 56px 112px);padding:4rem 1.25rem}
+.hero-caixa{max-width:640px;margin:0 auto;background:var(--branco);border:3px solid var(--preto);padding:2rem 2.2rem}
+.hero h1{font-size:clamp(2.8rem,8vw,5rem);font-weight:800;margin-bottom:.8rem}
+.hero p{margin:0 0 1.2rem;color:var(--cinza-600);font-size:1.1rem}
+.hero .btn+.btn{margin-left:.5rem}
+
+/* Conteúdo */
+main{max-width:1100px;margin:0 auto;padding:1rem 1.25rem 3rem}
+.secao{padding:3rem 0 1rem}
+.cartao{background:var(--branco);border:2px solid var(--preto);border-radius:6px;padding:1.6rem;margin-top:1.2rem}
+.cartao-suave{background:var(--cinza-100);border-color:var(--cinza-300)}
+form.linha{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:.7rem;align-items:end}
+form.coluna{display:grid;gap:.8rem;max-width:420px}
+input,select{font:1rem var(--fonte-texto);padding:.6rem .7rem;border:2px solid var(--preto);border-radius:4px;background:var(--branco);width:100%}
+ul.lista{list-style:none;margin:0;padding:0;border-top:1px solid var(--cinza-300)}
+ul.lista li{padding:.65rem 0;border-bottom:1px solid var(--cinza-300)}
+.totais{display:flex;flex-wrap:wrap;gap:2rem;margin-top:1.2rem;padding-top:1rem;border-top:2px solid var(--preto)}
+.totais p{margin:0}
+.grade{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:1.2rem}
+.vazio{color:var(--cinza-600);padding:.65rem 0}
+.rodape{background:var(--preto);color:var(--branco);padding:2.5rem 1.25rem}
+.rodape-in{max-width:1100px;margin:0 auto}
+.rodape h2{font-size:1.8rem}
+.rodape a{text-decoration:underline}
+.aviso{border-left:4px solid var(--preto);background:var(--cinza-100);padding:.7rem 1rem;margin:0 0 1rem}
+.alerta{padding:.85rem 1rem;border-radius:4px;margin:0 0 1rem;font-weight:600;border:2px solid var(--preto)}
+.alerta-erro{background:#fdecea;border-color:#b71c1c;color:#7f0000}
+.alerta-sucesso{background:#edf7ed;border-color:#1b5e20;color:#1b5e20}
+
+/* Usuário logado no cabeçalho e badges */
+.usuario-acoes{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;justify-content:flex-end}
+.usuario-identidade{display:flex;flex-direction:column;align-items:flex-end;line-height:1.15;font-size:.9rem}
+.usuario-identidade strong{font-size:.95rem}
+.badge-perfil{display:inline-block;font-size:.75rem;font-weight:700;text-transform:uppercase;letter-spacing:.04em;padding:.15rem .5rem;border-radius:3px;border:1px solid currentColor}
+.badge-admin{background:var(--branco);color:var(--preto)}
+.badge-torcedor{background:transparent;color:var(--branco)}
+.badge-escuro{background:var(--preto);color:var(--branco);border-color:var(--preto)}
+.badge-claro{background:var(--cinza-100);color:var(--preto);border-color:var(--preto)}
+.form-inline{display:inline-flex;align-items:center;gap:.4rem;margin:0}
+
+/* Seleção de perfil no login */
+.seletor-perfil{border:0;padding:0;margin:0 0 .4rem;display:grid;gap:.65rem}
+.seletor-perfil legend{font-weight:700;margin-bottom:.4rem}
+.opcao-perfil{display:flex;align-items:flex-start;gap:.75rem;border:2px solid var(--cinza-300);border-radius:6px;padding:.8rem 1rem;cursor:pointer;background:var(--branco);transition:border-color .15s,background .15s}
+.opcao-perfil:hover{border-color:var(--preto);background:var(--cinza-100)}
+.opcao-perfil input[type="radio"]{width:auto;margin-top:.25rem;accent-color:var(--preto)}
+.opcao-perfil:has(input:checked){border-color:var(--preto);background:var(--cinza-100);box-shadow:inset 4px 0 0 var(--preto)}
+.opcao-perfil small{display:block;color:var(--cinza-600);font-weight:400;margin-top:.15rem}
+
+/* Painéis Admin e Torcedor */
+.painel-topo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1rem;padding-bottom:1rem;border-bottom:2px solid var(--preto)}
+.resumo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:1rem;margin-top:1.2rem}
+.resumo-card{background:var(--cinza-100);border:2px solid var(--preto);border-radius:6px;padding:1rem 1.2rem}
+.resumo-card span{display:block;font-size:.85rem;color:var(--cinza-600);text-transform:uppercase;font-weight:600}
+.resumo-card strong{font-family:var(--fonte-titulo);font-size:2rem;display:block;margin-top:.2rem}
+.tabela-wrap{overflow-x:auto;margin-top:.8rem}
+.tabela-admin{width:100%;border-collapse:collapse;font-size:.95rem}
+.tabela-admin th,.tabela-admin td{text-align:left;padding:.65rem .75rem;border-bottom:1px solid var(--cinza-300);vertical-align:middle}
+.tabela-admin th{background:var(--preto);color:var(--branco);font-family:var(--fonte-titulo);letter-spacing:.03em;font-size:1.05rem}
+.btn-pequeno{padding:.3rem .65rem;font-size:.85rem}
+.btn-perigo{background:#b71c1c;border-color:#b71c1c;color:var(--branco)}
+.btn-perigo:hover{background:var(--branco);color:#b71c1c}
+.acoes-hero{display:flex;flex-wrap:wrap;gap:.6rem;align-items:center;margin-top:1rem}
+.hero .acoes-hero .btn+.btn{margin-left:0}
+.links-aux{margin-top:1rem;font-size:.95rem;color:var(--cinza-600)}
+
+/* Ícone discreto de carrinho no cabeçalho */
+.cabecalho-direita{display:flex;align-items:center;justify-content:flex-end;gap:.65rem;flex-wrap:wrap}
+.btn-carrinho{position:relative;display:inline-flex;align-items:center;justify-content:center;width:40px;height:40px;border:2px solid var(--branco);border-radius:4px;color:var(--branco);text-decoration:none;background:transparent;transition:background .15s,color .15s}
+.btn-carrinho:hover{background:var(--branco);color:var(--preto)}
+.carrinho-contador{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--branco);color:var(--preto);border:2px solid var(--preto);font-size:.75rem;font-weight:700;display:inline-flex;align-items:center;justify-content:center;line-height:1}
+
+/* Vitrine de produtos (/produtos) e resumo do carrinho (/carrinho) */
+.grade-produtos{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:1.2rem;margin-top:1.4rem}
+.card-produto{margin-top:0;display:flex;flex-direction:column;justify-content:space-between;gap:1rem}
+.titulo-produto{font-size:1.6rem;margin:.6rem 0 .4rem}
+.descricao-produto{margin:0;color:var(--cinza-600);font-size:.95rem}
+.rodape-produto{border-top:1px solid var(--cinza-300);padding-top:.9rem}
+.preco-produto{font-family:var(--fonte-titulo);font-size:1.8rem;font-weight:700;margin:0 0 .35rem}
+.estoque-produto{margin:0 0 .75rem;font-size:.9rem;color:var(--cinza-600)}
+.form-adicionar-carrinho{display:flex;gap:.5rem;align-items:center}
+.input-qtd{width:76px;text-align:center}
+.carrinho-resumo{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.2rem;margin-top:1.5rem;padding-top:1.2rem;border-top:2px solid var(--preto)}
+.carrinho-total-label{margin:0;font-size:.9rem;text-transform:uppercase;letter-spacing:.04em;color:var(--cinza-600);font-weight:600}
+.carrinho-total-valor{margin:.15rem 0 0;font-family:var(--fonte-titulo);font-size:2.2rem;font-weight:800}
+
+@media (max-width:820px){
+  .cabecalho-in{grid-template-columns:1fr;justify-items:center;gap:.5rem}
+  .menu{gap:1rem;flex-wrap:wrap} .acoes,.usuario-acoes,.cabecalho-direita{justify-content:center}
+  .usuario-identidade{align-items:center}
+  .hero{padding:2rem 1rem} .hero-caixa{padding:1.4rem}
+}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+>>>>>>> bb79de8 (Implementa autenticacao por sessao, perfis, painel admin e fluxo de carrinho)

@@ -2,12 +2,21 @@
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+<<<<<<< HEAD
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Camisa 10 - Santos | Pagina Principal</title>
+=======
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Camisa 10 - Santos | Página Principal</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700;800&display=swap">
+>>>>>>> bb79de8 (Implementa autenticacao por sessao, perfis, painel admin e fluxo de carrinho)
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <script th:src="@{/js/menu.js}" defer></script>
 </head>
 <body>
+<<<<<<< HEAD
     <header class="topbar">
         <div class="topbar-inner">
             <a class="brand-left" th:href="@{/}">
@@ -49,10 +58,43 @@
                 <h2>Total Geral: R$ <span th:text="${#numbers.formatDecimal(totalCarrinho, 1, 2)}">0,00</span></h2>
                 <p style="margin: 0 0 12px;">Totais por Tipo: <span th:text="${totaisPorTipo}">{}</span></p>
                 <span class="pill">Itens no carrinho: <strong th:text="${#lists.size(produtos)}">0</strong></span>
+=======
+    <header th:replace="~{fragments/cabecalhos :: cabecalho}"></header>
+
+    <section class="hero">
+        <div class="hero-caixa">
+            <h1>Associação de Torcedores Camisa 10 (Santos)</h1>
+            <p>Relacionamento com a torcida, loja oficial e cadastro de torcedores num só lugar.</p>
+
+            <div class="alerta alerta-sucesso" th:if="${avisoSessao}" th:text="${avisoSessao}"></div>
+            <div class="alerta alerta-sucesso" th:if="${sucesso}" th:text="${sucesso}"></div>
+
+            <div class="aviso" th:if="${usuarioLogado != null}">
+                Conectado como <strong th:text="${usuarioLogado.nome}">Usuário</strong>
+                (<span th:text="${usuarioLogado.perfil.descricao}">Perfil</span>).
+            </div>
+
+            <div class="acoes-hero" th:if="${usuarioLogado == null}">
+                <a class="btn" th:href="@{/entrar}">Entrar</a>
+                <a class="btn btn-contorno" th:href="@{/criar-conta}">Criar conta</a>
+                <a class="btn btn-contorno" th:href="@{/p1}">Cadastrar torcedor</a>
+                <a class="btn btn-contorno" th:href="@{/produtos}">Ver produtos</a>
+            </div>
+
+            <div class="acoes-hero" th:if="${usuarioLogado != null}">
+                <a class="btn" th:if="${usuarioLogado.admin}" th:href="@{/admin}">Ir para Painel Admin</a>
+                <a class="btn" th:if="${usuarioLogado.torcedor}" th:href="@{/torcedor}">Ir para Área do Torcedor</a>
+                <a class="btn btn-contorno" th:href="@{/p1}">Cadastrar torcedor</a>
+                <a class="btn btn-contorno" th:href="@{/produtos}">Ver produtos</a>
+                <form class="form-inline" th:action="@{/sair}" method="post">
+                    <button type="submit" class="btn btn-contorno">Sair</button>
+                </form>
+>>>>>>> bb79de8 (Implementa autenticacao por sessao, perfis, painel admin e fluxo de carrinho)
             </div>
         </div>
     </section>
 
+<<<<<<< HEAD
     <main id="vitrine-blusas" class="section-wrap">
         <div class="section-header">
             <div>
@@ -147,6 +189,46 @@
                 <a th:href="@{/}" style="color: #e5b824; text-decoration: none; margin-right: 14px;">Pagina Principal</a>
                 <a th:href="@{/p1}" style="color: #e5b824; text-decoration: none;">Pagina P1</a>
             </div>
+=======
+    <main>
+        <section id="quem-somos" class="secao">
+            <h2>Quem Somos nós?</h2>
+            <p>Somos a associação de torcedores Camisa 10, feita por santistas para santistas: caravanas, atendimento à torcida e uma loja com o que veste o alvinegro praiano.</p>
+            <button type="button" class="btn btn-contorno" onclick="ola()">ola</button>
+        </section>
+
+        <section id="relacionamento" class="secao">
+            <h2>Relacionamento com o Cliente / Torcedor</h2>
+            <div class="cartao">
+                <form class="linha" th:action="@{/relacionamento/interagir}" method="post">
+                    <input type="text"
+                           name="nomeTorcedor"
+                           placeholder="Nome do torcedor"
+                           th:value="${usuarioLogado != null ? usuarioLogado.nome : ''}"
+                           required>
+                    <input type="text" name="mensagem" placeholder="Mensagem, dúvida ou caravana" required>
+                    <button type="submit" class="btn">Registrar Interação</button>
+                </form>
+            </div>
+            <div class="cartao cartao-suave">
+                <h3 style="margin-top:0">Interações Registradas</h3>
+                <ul class="lista">
+                    <li th:each="item : ${interacoes}">
+                        <strong th:text="${item['nome_torcedor']}">Torcedor</strong>:
+                        <span th:text="${item['mensagem']}">Mensagem</span>
+                    </li>
+                    <li class="vazio" th:if="${#lists.isEmpty(interacoes)}">Nenhuma interação registrada ainda.</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contatos" class="rodape">
+        <div class="rodape-in">
+            <h2>Contatos</h2>
+            <!-- Troque pelos contatos reais -->
+            <p>E-mail: contato@camisa10.com.br<br>Telefone: (13) 0000-0000<br>Santos, SP</p>
+>>>>>>> bb79de8 (Implementa autenticacao por sessao, perfis, painel admin e fluxo de carrinho)
         </div>
     </footer>
 </body>

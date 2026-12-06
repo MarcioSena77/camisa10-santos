@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Camisa 10 - Santos | Criar uma conta</title>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700;800&display=swap">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/cabecalhos :: cabecalho}"></header>
+    <main>
+        <section class="secao">
+            <h1>Criar uma conta</h1>
+            <div class="cartao">
+                <p class="aviso">Novas contas são cadastradas automaticamente com o perfil <strong>Membro da Torcida (TORCEDOR)</strong>.</p>
+
+                <div class="alerta alerta-erro" th:if="${erro}" th:text="${erro}"></div>
+
+                <form class="coluna" th:action="@{/criar-conta}" method="post">
+                    <label>
+                        Usuário (nome)
+                        <input type="text"
+                               name="nome"
+                               autocomplete="username"
+                               placeholder="Escolha seu usuário"
+                               th:value="${nome}"
+                               required>
+                    </label>
+                    <label>
+                        Senha (mínimo 6 caracteres)
+                        <input type="password"
+                               name="senha"
+                               autocomplete="new-password"
+                               minlength="6"
+                               placeholder="Crie uma senha"
+                               required>
+                    </label>
+                    <button type="submit" class="btn">Criar conta</button>
+                </form>
+
+                <p class="links-aux">
+                    Já possui conta? <a th:href="@{/entrar}"><strong>Entrar agora</strong></a>
+                </p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

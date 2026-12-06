@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Camisa 10 - Santos | Carrinho de Compras</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700;800&display=swap">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/cabecalhos :: cabecalho}"></header>
+
+    <main>
+        <section class="secao">
+            <div class="painel-topo">
+                <div>
+                    <h1>Carrinho de Compras</h1>
+                    <p style="margin:0;color:var(--cinza-600)">Revise os itens selecionados antes de finalizar sua compra.</p>
+                </div>
+                <div class="form-inline">
+                    <a class="btn btn-contorno" th:href="@{/produtos}">Continuar comprando</a>
+                    <a class="btn btn-contorno" th:href="@{/}">Página Principal</a>
+                </div>
+            </div>
+
+            <div class="alerta alerta-sucesso" style="margin-top:1rem" th:if="${sucesso}" th:text="${sucesso}"></div>
+            <div class="alerta alerta-erro" style="margin-top:1rem" th:if="${erro}" th:text="${erro}"></div>
+
+            <div class="cartao" th:if="${!carrinhoVazio}">
+                <div class="tabela-wrap">
+                    <table class="tabela-admin">
+                        <thead>
+                            <tr>
+                                <th>Produto</th>
+                                <th>Categoria</th>
+                                <th>Preço unitário</th>
+                                <th>Quantidade</th>
+                                <th>Subtotal</th>
+                                <th>Ações</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr th:each="item : ${itensCarrinho}">
+                                <td><strong th:text="${item.nome}">Produto</strong></td>
+                                <td th:text="${item.tipo}">TIPO</td>
+                                <td>R$ <span th:text="${#numbers.formatDecimal(item.precoUnitario, 1, 2)}">0,00</span></td>
+                                <td th:text="${item.quantidade}">1</td>
+                                <td><strong>R$ <span th:text="${#numbers.formatDecimal(item.subtotal, 1, 2)}">0,00</span></strong></td>
+                                <td>
+                                    <form class="form-inline" th:action="@{/carrinho/remover}" method="post">
+                                        <input type="hidden" name="produtoId" th:value="${item.produtoId}">
+                                        <button type="submit" class="btn btn-perigo btn-pequeno">Remover</button>
+                                    </form>
+                                </td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="carrinho-resumo">
+                    <div>
+                        <p class="carrinho-total-label">Total da Compra</p>
+                        <p class="carrinho-total-valor">R$ <span th:text="${#numbers.formatDecimal(totalCarrinho, 1, 2)}">0,00</span></p>
+                        <p class="aviso" style="margin:.7rem 0 0" th:if="${usuarioLogado == null}">
+                            Você ainda não está logado. Ao clicar em <strong>Finalizar Compra</strong>, você será direcionado para a tela de login mantendo seus itens salvos.
+                        </p>
+                    </div>
+                    <div class="form-inline" style="gap:.6rem;flex-wrap:wrap">
+                        <form class="form-inline" th:action="@{/carrinho/limpar}" method="post">
+                            <button type="submit" class="btn btn-contorno">Esvaziar carrinho</button>
+                        </form>
+                        <form class="form-inline" th:action="@{/carrinho/finalizar}" method="post">
+                            <button type="submit" class="btn">Finalizar Compra</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <div class="cartao cartao-suave" th:if="${carrinhoVazio}">
+                <h2 style="margin-top:0">Seu carrinho está vazio</h2>
+                <p style="margin-bottom:1rem">Adicione produtos da loja oficial para iniciar sua compra.</p>
+                <a class="btn" th:href="@{/produtos}">Ver produtos disponíveis</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="rodape-in">
+            <h2>Contatos</h2>
+            <p>E-mail: contato@camisa10.com.br<br>Telefone: (13) 0000-0000<br>Santos, SP</p>
+        </div>
+    </footer>
+</body>
+</html>

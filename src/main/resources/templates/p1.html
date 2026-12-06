@@ -2,45 +2,50 @@
 <html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
 <head>
     <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Camisa 10 - Santos | Pagina P1</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700;800&display=swap">
     <link rel="stylesheet" th:href="@{/css/style.css}">
     <script th:src="@{/js/menu.js}"></script>
 </head>
 <body>
-    <h1>Pagina P1 - Cadastro de Torcedores Camisa 10</h1>
+    <header th:replace="~{fragments/cabecalhos :: cabecalho}"></header>
 
-    <nav>
-        <ul>
-            <li><a th:href="@{/}">Voltar para Pagina Principal</a></li>
-            <li><a th:href="@{/p1}">Pagina P1</a></li>
-        </ul>
-    </nav>
+    <main>
+        <section class="secao">
+            <h1>Pagina P1 - Cadastro de Torcedores Camisa 10</h1>
+            <p><a th:href="@{/}">Voltar para Pagina Principal</a> | <a th:href="@{/p1}">Pagina P1</a></p>
+            <button type="button" class="btn btn-contorno" onclick="ola()">ola</button>
 
-    <button type="button" onclick="ola()">ola</button>
-
-    <section>
-        <h2>Cadastrar Torcedor</h2>
-        <form th:action="@{/torcedores/cadastrar}" method="post">
-            <input type="text" name="nome" placeholder="Nome completo" required>
-            <input type="text" name="cpf" placeholder="CPF (somente numeros)" maxlength="11" required>
-            <input type="text" name="logradouro" placeholder="Logradouro" required>
-            <input type="text" name="cep" placeholder="CEP" required>
-            <select name="estado">
-                <option th:each="uf : ${estados}" th:value="${uf}" th:text="${uf}">SP</option>
-            </select>
-            <button type="submit">Salvar Torcedor</button>
-        </form>
-
-        <h3>Torcedores Cadastrados</h3>
-        <ul>
-            <li th:each="t : ${torcedores}">
-                <strong th:text="${t['nome']}">Nome</strong> |
-                CPF: <span th:text="${t['cpf']}">00000000000</span> |
-                <span th:text="${t['logradouro']}">Rua</span> -
-                <span th:text="${t['cep']}">00000-000</span>
-                (<span th:text="${t['estado']}">SP</span>)
-            </li>
-        </ul>
-    </section>
+            <h2 style="margin-top:2rem">Cadastrar Torcedor</h2>
+            <div class="cartao">
+                <form class="linha" th:action="@{/torcedores/cadastrar}" method="post">
+                    <input type="text" name="nome" placeholder="Nome completo" required>
+                    <input type="text" name="cpf" placeholder="CPF (somente numeros)" maxlength="11" required>
+                    <input type="text" name="logradouro" placeholder="Logradouro" required>
+                    <input type="text" name="cep" placeholder="CEP" required>
+                    <select name="estado">
+                        <option th:each="uf : ${estados}" th:value="${uf}" th:text="${uf}">SP</option>
+                    </select>
+                    <button type="submit" class="btn">Salvar Torcedor</button>
+                </form>
+            </div>
+            <div class="cartao cartao-suave">
+                <h3 style="margin-top:0">Torcedores Cadastrados</h3>
+                <ul class="lista">
+                    <li th:each="t : ${torcedores}">
+                        <strong th:text="${t['nome']}">Nome</strong> |
+                        CPF: <span th:text="${t['cpf']}">00000000000</span> |
+                        <span th:text="${t['logradouro']}">Rua</span> -
+                        <span th:text="${t['cep']}">00000-000</span>
+                        (<span th:text="${t['estado']}">SP</span>)
+                    </li>
+                    <li class="vazio" th:if="${#lists.isEmpty(torcedores)}">Nenhum torcedor cadastrado ainda.</li>
+                </ul>
+            </div>
+        </section>
+    </main>
 </body>
 </html>

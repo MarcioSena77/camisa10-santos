@@ -16,6 +16,57 @@ CREATE TABLE IF NOT EXISTS interacao_torcedor (
 CREATE TABLE IF NOT EXISTS produto_loja (
     id SERIAL PRIMARY KEY,
     nome VARCHAR(100) NOT NULL,
+    descricao VARCHAR(255) NOT NULL DEFAULT '',
     preco NUMERIC(10, 2) NOT NULL,
-    tipo VARCHAR(30) NOT NULL
+    tipo VARCHAR(30) NOT NULL,
+    estoque INTEGER NOT NULL DEFAULT 0 CHECK (estoque >= 0),
+    disponivel BOOLEAN NOT NULL DEFAULT TRUE,
+    atualizado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+ALTER TABLE produto_loja ADD COLUMN IF NOT EXISTS descricao VARCHAR(255) NOT NULL DEFAULT '';
+ALTER TABLE produto_loja ADD COLUMN IF NOT EXISTS estoque INTEGER NOT NULL DEFAULT 0;
+ALTER TABLE produto_loja ADD COLUMN IF NOT EXISTS disponivel BOOLEAN NOT NULL DEFAULT TRUE;
+ALTER TABLE produto_loja ADD COLUMN IF NOT EXISTS atualizado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP;
+
+CREATE TABLE IF NOT EXISTS usuario (
+    id SERIAL PRIMARY KEY,
+    nome VARCHAR(100) NOT NULL UNIQUE,
+    senha VARCHAR(255) NOT NULL,
+    perfil VARCHAR(20) NOT NULL CHECK (perfil IN ('ADMIN', 'TORCEDOR'))
+);
+
+ALTER TABLE usuario DROP COLUMN IF EXISTS email;
+CREATE UNIQUE INDEX IF NOT EXISTS uk_usuario_nome ON usuario (nome);
+
+INSERT INTO usuario (nome, senha, perfil)
+VALUES ('admin', '1234567', 'ADMIN')
+ON CONFLICT (nome) DO NOTHING;
+
+CREATE TABLE IF NOT EXISTS compra_pedido (
+    id SERIAL PRIMARY KEY,
+    usuario_id INTEGER REFERENCES usuario(id) ON DELETE SET NULL,
+    nome_cliente VARCHAR(100) NOT NULL,
+    produto_id INTEGER REFERENCES produto_loja(id) ON DELETE SET NULL,
+    nome_produto VARCHAR(100) NOT NULL,
+    tipo_produto VARCHAR(30) NOT NULL,
+    quantidade INTEGER NOT NULL DEFAULT 1 CHECK (quantidade > 0),
+    valor_unitario NUMERIC(10, 2) NOT NULL CHECK (valor_unitario >= 0),
+    valor_total NUMERIC(10, 2) NOT NULL CHECK (valor_total >= 0),
+    status VARCHAR(20) NOT NULL DEFAULT 'CONCLUIDA' CHECK (status IN ('CONCLUIDA', 'PENDENTE', 'CANCELADA')),
+    criado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP
+);
+
+CREATE TABLE IF NOT EXISTS socio_assinatura (
+    id SERIAL PRIMARY KEY,
+    usuario_id INTEGER REFERENCES usuario(id) ON DELETE SET NULL,
+    nome_solicitante VARCHAR(100) NOT NULL,
+    email_solicitante VARCHAR(150) NOT NULL,
+    cpf VARCHAR(14) NOT NULL,
+    plano VARCHAR(50) NOT NULL DEFAULT 'Socio Rei Alvinegro',
+    status VARCHAR(20) NOT NULL DEFAULT 'PENDENTE' CHECK (status IN ('PENDENTE', 'APROVADA', 'RECUSADA')),
+    observacao VARCHAR(255) NOT NULL DEFAULT '',
+    solicitado_em TIMESTAMP NOT NULL DEFAULT CURRENT_TIMESTAMP,
+    avaliado_em TIMESTAMP,
+    avaliado_por VARCHAR(150)
 );

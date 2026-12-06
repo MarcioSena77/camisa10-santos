@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Camisa 10 - Santos | Produtos</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700;800&display=swap">
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+</head>
+<body>
+    <header th:replace="~{fragments/cabecalhos :: cabecalho}"></header>
+
+    <main>
+        <section class="secao">
+            <div class="painel-topo">
+                <div>
+                    <h1>Loja Oficial Camisa 10</h1>
+                    <p style="margin:0;color:var(--cinza-600)">Confira os produtos disponíveis e adicione ao seu carrinho.</p>
+                </div>
+                <div class="form-inline">
+                    <a class="btn btn-contorno" th:href="@{/}">Página Principal</a>
+                    <a class="btn" th:href="@{/carrinho}">
+                        Ver Carrinho (<span th:text="${quantidadeItensCarrinho}">0</span>)
+                    </a>
+                </div>
+            </div>
+
+            <div class="alerta alerta-sucesso" style="margin-top:1rem" th:if="${sucesso}" th:text="${sucesso}"></div>
+            <div class="alerta alerta-erro" style="margin-top:1rem" th:if="${erro}" th:text="${erro}"></div>
+
+            <div class="grade-produtos" th:if="${!#lists.isEmpty(produtos)}">
+                <article class="cartao card-produto" th:each="p : ${produtos}">
+                    <div>
+                        <span class="badge-perfil badge-claro" th:text="${p.tipo()}">TIPO</span>
+                        <h2 class="titulo-produto" th:text="${p.nome()}">Nome do Produto</h2>
+                        <p class="descricao-produto"
+                           th:if="${p.descricao() != null and !p.descricao().isEmpty()}"
+                           th:text="${p.descricao()}">Descrição do produto</p>
+                    </div>
+                    <div class="rodape-produto">
+                        <p class="preco-produto">R$ <span th:text="${#numbers.formatDecimal(p.preco(), 1, 2)}">0,00</span></p>
+                        <p class="estoque-produto" th:if="${p.estoque() > 0}">
+                            Estoque disponível: <strong th:text="${p.estoque()}">0</strong>
+                        </p>
+                        <form class="form-adicionar-carrinho" th:action="@{/carrinho/adicionar}" method="post">
+                            <input type="hidden" name="produtoId" th:value="${p.id()}">
+                            <input type="hidden" name="origem" value="produtos">
+                            <input type="number"
+                                   name="quantidade"
+                                   value="1"
+                                   min="1"
+                                   max="99"
+                                   aria-label="Quantidade"
+                                   class="input-qtd"
+                                   required>
+                            <button type="submit" class="btn">Adicionar ao carrinho</button>
+                        </form>
+                    </div>
+                </article>
+            </div>
+
+            <div class="cartao cartao-suave" th:if="${#lists.isEmpty(produtos)}">
+                <h2 style="margin-top:0">Nenhum produto disponível no momento</h2>
+                <p style="margin-bottom:1rem">Ainda não há itens cadastrados na vitrine da loja oficial. Volte em breve para conferir as novidades da Camisa 10.</p>
+                <div class="form-inline">
+                    <a class="btn btn-contorno" th:href="@{/}">Voltar para a Página Principal</a>
+                    <a class="btn" th:if="${usuarioLogado != null and usuarioLogado.admin}" th:href="@{/admin#admin-produtos}">Cadastrar produtos no Painel Admin</a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="rodape">
+        <div class="rodape-in">
+            <h2>Contatos</h2>
+            <p>E-mail: contato@camisa10.com.br<br>Telefone: (13) 0000-0000<br>Santos, SP</p>
+        </div>
+    </footer>
+</body>
+</html>
