@@ -21,6 +21,15 @@
 
         <form th:if="${produto.disponivel}" th:action="@{/carrinho/adicionar}" method="post" class="form-compra">
             <input type="hidden" name="produtoId" th:value="${produto.id}">
+            <div class="tamanhos">
+                <span class="rotulo">Tamanho (obrigatório)</span>
+                <div class="opcoes-tamanho">
+                    <label><input type="radio" name="tamanho" value="P" required><span>P</span></label>
+                    <label><input type="radio" name="tamanho" value="M"><span>M</span></label>
+                    <label><input type="radio" name="tamanho" value="G"><span>G</span></label>
+                </div>
+                <p class="alerta-erro" th:if="${param.semTamanho}">Escolha um tamanho (P, M ou G) para continuar.</p>
+            </div>
             <label>Quantidade
                 <input type="number" name="quantidade" value="1" min="1" th:max="${produto.estoque}">
             </label>

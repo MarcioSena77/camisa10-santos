@@ -11,15 +11,17 @@
     <p th:if="${itens.isEmpty()}" class="vazio">Seu carrinho está vazio. <a th:href="@{/loja}">Ir para a loja</a></p>
 
     <table class="tabela" th:if="${!itens.isEmpty()}">
-        <thead><tr><th>Produto</th><th>Preço</th><th>Qtd.</th><th>Subtotal</th><th></th></tr></thead>
+        <thead><tr><th>Produto</th><th>Tamanho</th><th>Preço</th><th>Qtd.</th><th>Subtotal</th><th></th></tr></thead>
         <tbody>
         <tr th:each="i : ${itens}">
             <td class="td-produto"><img th:src="@{${i.produto.imagemUrl}}" alt=""> <span th:text="${i.produto.nome}">Nome</span></td>
+            <td th:text="${i.tamanho}">M</td>
             <td th:text="'R$ ' + ${#numbers.formatDecimal(i.produto.preco, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</td>
             <td th:text="${i.quantidade}">1</td>
             <td th:text="'R$ ' + ${#numbers.formatDecimal(i.subtotal, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</td>
             <td><form th:action="@{/carrinho/remover}" method="post">
                 <input type="hidden" name="produtoId" th:value="${i.produto.id}">
+                <input type="hidden" name="tamanho" th:value="${i.tamanho}">
                 <button class="botao-link" type="submit">Remover</button></form></td>
         </tr>
         </tbody>

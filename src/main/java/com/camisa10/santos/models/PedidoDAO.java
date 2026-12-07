@@ -33,13 +33,14 @@ public class PedidoDAO {
     }
 
     public void inserirItem(int pedidoId, PedidoItem item) {
-        String sql = "INSERT INTO pedido_item(pedido_id, produto_id, nome_produto, quantidade, preco_unitario) VALUES (?, ?, ?, ?, ?)";
-        Object[] obj = new Object[5];
+        String sql = "INSERT INTO pedido_item(pedido_id, produto_id, nome_produto, quantidade, preco_unitario, tamanho) VALUES (?, ?, ?, ?, ?, ?)";
+        Object[] obj = new Object[6];
         obj[0] = pedidoId;
         obj[1] = item.getProdutoId();
         obj[2] = item.getNomeProduto();
         obj[3] = item.getQuantidade();
         obj[4] = item.getPrecoUnitario();
+        obj[5] = item.getTamanho();
         jdbc.update(sql, obj);
     }
 

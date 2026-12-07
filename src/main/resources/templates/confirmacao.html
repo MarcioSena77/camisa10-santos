@@ -9,7 +9,7 @@
     <p>Pedido <strong th:text="'#' + ${pedido.id}">#1</strong> — <span th:text="${pedido.formaPagamento.descricao}">Pix</span></p>
     <ul class="lista-resumo">
         <li th:each="i : ${pedido.itens}">
-            <span th:text="${i.quantidade} + 'x ' + ${i.nomeProduto}">1x Camiseta</span>
+            <span th:text="${i.quantidade} + 'x ' + ${i.nomeProduto} + (${i.tamanho != null} ? ' (' + ${i.tamanho} + ')' : '')">1x Camiseta</span>
             <span th:text="'R$ ' + ${#numbers.formatDecimal(i.subtotal, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</span>
         </li>
     </ul>

@@ -36,6 +36,7 @@ import com.camisa10.santos.models.PedidoService;
 import com.camisa10.santos.models.Produto;
 import com.camisa10.santos.models.ProdutoService;
 import com.camisa10.santos.models.StatusAssociado;
+import com.camisa10.santos.models.Tamanho;
 
 import jakarta.servlet.http.HttpSession;
 
@@ -85,8 +86,8 @@ public class MainController {
 
     // ========= CARRINHO (fica na sessao; nao precisa estar logado) =========
     @SuppressWarnings("unchecked")
-    private Map<Integer, Integer> obterCarrinho(HttpSession session) {
-        Map<Integer, Integer> carrinho = (Map<Integer, Integer>) session.getAttribute("carrinho");
+    private Map<String, Integer> obterCarrinho(HttpSession session) {
+        Map<String, Integer> carrinho = (Map<String, Integer>) session.getAttribute("carrinho");
         if (carrinho == null) {
             carrinho = new LinkedHashMap<>();
             session.setAttribute("carrinho", carrinho);
@@ -94,9 +95,10 @@ public class MainController {
         return carrinho;
     }
 
+    // O tamanho (P, M ou G) e obrigatorio para colocar no carrinho
     @PostMapping("/carrinho/adicionar")
     public String adicionarAoCarrinho(@RequestParam int produtoId, @RequestParam(defaultValue = "1") int quantidade,
-            HttpSession session) {
+            @RequestParam(required = false) String tamanho, HttpSession session) {
         Produto p;
         try {
             p = produtoService.obterProduto(produtoId);
@@ -107,9 +109,26 @@ public class MainController {
         if (!p.isDisponivel() || quantidade < 1) {
             return "redirect:/produto/" + produtoId;
         }
-        Map<Integer, Integer> carrinho = obterCarrinho(session);
-        int novaQtd = carrinho.getOrDefault(produtoId, 0) + quantidade;
-        carrinho.put(produtoId, Math.min(novaQtd, p.getEstoque())); // nunca passa do estoque
+        Tamanho t;
+        try {
+            t = Tamanho.valueOf(tamanho == null ? "" : tamanho.trim().toUpperCase());
+        } catch (IllegalArgumentException e) {
+            return "redirect:/produto/" + produtoId + "?semTamanho=true";
+        }
+        Map<String, Integer> carrinho = obterCarrinho(session);
+        String chave = produtoId + ":" + t.name();
+        // quanto desse produto ja esta no carrinho (somando todos os tamanhos)
+        int jaNoCarrinho = 0;
+        for (Map.Entry<String, Integer> e : carrinho.entrySet()) {
+            if (e.getKey().startsWith(produtoId + ":")) {
+                jaNoCarrinho += e.getValue();
+            }
+        }
+        int disponivelParaAdicionar = Math.max(p.getEstoque() - jaNoCarrinho, 0); // nunca passa do estoque
+        int adicionar = Math.min(quantidade, disponivelParaAdicionar);
+        if (adicionar > 0) {
+            carrinho.put(chave, carrinho.getOrDefault(chave, 0) + adicionar);
+        }
         return "redirect:/carrinho";
     }
 
@@ -122,8 +141,8 @@ public class MainController {
     }
 
     @PostMapping("/carrinho/remover")
-    public String removerDoCarrinho(@RequestParam int produtoId, HttpSession session) {
-        obterCarrinho(session).remove(produtoId);
+    public String removerDoCarrinho(@RequestParam int produtoId, @RequestParam String tamanho, HttpSession session) {
+        obterCarrinho(session).remove(produtoId + ":" + tamanho);
         return "redirect:/carrinho";
     }
 

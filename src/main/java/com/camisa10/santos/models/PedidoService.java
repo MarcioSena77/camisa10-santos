@@ -18,13 +18,14 @@ public class PedidoService {
     @Autowired
     ProdutoDAO produtoDAO;
 
-    // Monta as linhas do carrinho a partir do que esta na sessao (idProduto -> quantidade)
+    // Monta as linhas do carrinho a partir do que esta na sessao (chave "idProduto:TAMANHO" -> quantidade)
     // Produtos que foram excluidos nesse meio tempo simplesmente saem do carrinho
-    public List<ItemCarrinho> montarCarrinho(Map<Integer, Integer> carrinho) {
+    public List<ItemCarrinho> montarCarrinho(Map<String, Integer> carrinho) {
         List<ItemCarrinho> itens = new ArrayList<>();
-        for (Map.Entry<Integer, Integer> e : carrinho.entrySet()) {
+        for (Map.Entry<String, Integer> e : carrinho.entrySet()) {
             try {
-                itens.add(new ItemCarrinho(produtoDAO.obterProduto(e.getKey()), e.getValue()));
+                String[] partes = e.getKey().split(":");
+                itens.add(new ItemCarrinho(produtoDAO.obterProduto(Integer.parseInt(partes[0])), e.getValue(), Tamanho.valueOf(partes[1])));
             } catch (Exception ex) {
                 // produto nao existe mais
             }
@@ -53,7 +54,7 @@ public class PedidoService {
             if (!produtoDAO.baixarEstoque(p.getId(), i.getQuantidade())) {
                 throw new IllegalStateException("Estoque insuficiente para \"" + p.getNome() + "\". Ajuste a quantidade no carrinho.");
             }
-            pedidoDAO.inserirItem(pedidoId, new PedidoItem(p.getId(), p.getNome(), i.getQuantidade(), p.getPreco()));
+            pedidoDAO.inserirItem(pedidoId, new PedidoItem(p.getId(), p.getNome(), i.getQuantidade(), p.getPreco(), i.getTamanho().name()));
         }
         return pedidoId;
     }

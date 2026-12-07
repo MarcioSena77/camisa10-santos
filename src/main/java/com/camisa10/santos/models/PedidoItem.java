@@ -10,10 +10,12 @@ public class PedidoItem {
     private String nomeProduto;
     private int quantidade;
     private BigDecimal precoUnitario;
+    private String tamanho;
 
     public PedidoItem() {}
 
-    public PedidoItem(Integer produtoId, String nomeProduto, int quantidade, BigDecimal precoUnitario) {
+    public PedidoItem(Integer produtoId, String nomeProduto, int quantidade, BigDecimal precoUnitario, String tamanho) {
+        this.tamanho = tamanho;
         this.produtoId = produtoId;
         this.nomeProduto = nomeProduto;
         this.quantidade = quantidade;
@@ -26,6 +28,7 @@ public class PedidoItem {
     public String getNomeProduto() { return nomeProduto; }
     public int getQuantidade() { return quantidade; }
     public BigDecimal getPrecoUnitario() { return precoUnitario; }
+    public String getTamanho() { return tamanho; }
 
     public BigDecimal getSubtotal() {
         return precoUnitario.multiply(BigDecimal.valueOf(quantidade));
@@ -33,7 +36,7 @@ public class PedidoItem {
 
     public static PedidoItem converterRegistros(Map<String, Object> registro) {
         PedidoItem i = new PedidoItem((Integer) registro.get("produto_id"), (String) registro.get("nome_produto"),
-                (Integer) registro.get("quantidade"), (BigDecimal) registro.get("preco_unitario"));
+                (Integer) registro.get("quantidade"), (BigDecimal) registro.get("preco_unitario"), (String) registro.get("tamanho"));
         i.id = (Integer) registro.get("id");
         i.pedidoId = (Integer) registro.get("pedido_id");
         return i;

@@ -8,7 +8,7 @@
     <h1 class="titulo-pagina">Pagamento</h1>
     <ul class="lista-resumo">
         <li th:each="i : ${itens}">
-            <span th:text="${i.quantidade} + 'x ' + ${i.produto.nome}">1x Camiseta</span>
+            <span th:text="${i.quantidade} + 'x ' + ${i.produto.nome} + ' (' + ${i.tamanho} + ')'">1x Camiseta</span>
             <span th:text="'R$ ' + ${#numbers.formatDecimal(i.subtotal, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</span>
         </li>
     </ul>

@@ -22,7 +22,8 @@ spring:
       mode: always
       schema-locations: classpath:schema-postgresql.sql
 
-# Credenciais do administrador (defina ADMIN_USUARIO e ADMIN_SENHA no Render)
+# Credenciais do administrador. Padrao: admin@camisa10.com / camisa10
+# (para trocar, defina ADMIN_USUARIO e ADMIN_SENHA no Render)
 admin:
-  usuario: ${ADMIN_USUARIO:admin}
-  senha: ${ADMIN_SENHA:camisa10admin}
+  usuario: ${ADMIN_USUARIO:admin@camisa10.com}
+  senha: ${ADMIN_SENHA:camisa10}
