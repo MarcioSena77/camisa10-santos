@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: cabeca('Administrador')}"></head>
+<body>
+<header th:replace="~{fragments :: topo}"></header>
+
+<main class="conteudo estreito">
+    <h1 class="titulo-pagina">Login do Administrador</h1>
+    <form th:action="@{/admin/login}" method="post" class="cartao-form">
+        <div th:if="${erro}" class="alerta-erro" th:text="${erro}"></div>
+        <label>Usuário <input type="text" name="usuario" required autofocus></label>
+        <label>Senha <input type="password" name="senha" required></label>
+        <button type="submit" class="botao botao-grande">Entrar</button>
+    </form>
+</main>
+
+<footer th:replace="~{fragments :: rodape}"></footer>
+</body>
+</html>

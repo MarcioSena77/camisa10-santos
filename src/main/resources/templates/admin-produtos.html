@@ -1,0 +1,34 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: cabeca('Admin — Produtos')}"></head>
+<body>
+<header th:replace="~{fragments :: topoAdmin('produtos')}"></header>
+
+<main class="conteudo">
+    <h1 class="titulo-pagina">Produtos</h1>
+    <div class="barra-botoes">
+        <a th:href="@{/admin/produtos/novo}" class="botao">Cadastrar novo produto</a>
+        <button type="button" class="botao botao-perigo" id="btnModoExcluir">Excluir Produto</button>
+    </div>
+
+    <form th:action="@{/admin/produtos/excluir}" method="post" id="formExcluir">
+        <div class="grade-produtos" id="gradeAdmin">
+            <div th:each="p : ${produtos}" class="cartao-produto cartao-admin" th:attr="data-href=@{/admin/produto/{id}/editar(id=${p.id})}">
+                <label class="caixinha"><input type="checkbox" name="ids" th:value="${p.id}"><span class="marca"></span></label>
+                <div class="foto"><img th:src="@{${p.imagemUrl}}" th:alt="${p.nome}"></div>
+                <h3 th:text="${p.nome}">Nome</h3>
+                <p class="preco">R$ <span th:text="${#numbers.formatDecimal(p.preco, 1, 'POINT', 2, 'COMMA')}">0,00</span></p>
+                <p class="info-id">ID <span th:text="${p.id}">1</span></p>
+                <p th:classappend="${p.estoque <= 0} ? 'zerado' : (${p.estoqueBaixo} ? 'aviso-estoque')" th:text="'Estoque: ' + ${p.estoque}">Estoque: 10</p>
+            </div>
+        </div>
+        <p th:if="${produtos.isEmpty()}" class="vazio">Nenhum produto cadastrado.</p>
+        <div class="barra-final" id="barraExcluir" hidden>
+            <button type="button" class="botao" id="btnCancelarExclusao">Cancelar</button>
+            <button type="submit" class="botao botao-perigo" id="btnExcluirProdutos">Excluir produtos</button>
+        </div>
+    </form>
+</main>
+<script th:src="@{/js/admin-produtos.js}"></script>
+</body>
+</html>

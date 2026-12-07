@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: cabeca('Loja')}"></head>
+<body>
+<header th:replace="~{fragments :: topo}"></header>
+
+<main class="conteudo">
+    <h1 class="titulo-pagina">Loja da Camisa 10</h1>
+    <div class="grade-produtos">
+        <a th:each="p : ${produtos}" th:href="@{/produto/{id}(id=${p.id})}" class="cartao-produto"
+           th:classappend="${!p.disponivel} ? 'indisponivel-card'">
+            <div class="foto"><img th:src="@{${p.imagemUrl}}" th:alt="${p.nome}">
+                <span class="selo-indisponivel" th:if="${!p.disponivel}">Indisponível</span></div>
+            <h3 th:text="${p.nome}">Nome</h3>
+            <p class="preco">R$ <span th:text="${#numbers.formatDecimal(p.preco, 1, 'POINT', 2, 'COMMA')}">0,00</span></p>
+            <p class="aviso-estoque" th:if="${p.estoqueBaixo}" th:text="'Quantidade em estoque: ' + ${p.estoque}">Quantidade em estoque: 19</p>
+        </a>
+    </div>
+    <p th:if="${produtos.isEmpty()}" class="vazio">Nenhum produto cadastrado no momento.</p>
+</main>
+
+<footer th:replace="~{fragments :: rodape}"></footer>
+</body>
+</html>

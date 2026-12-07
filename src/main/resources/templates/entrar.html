@@ -1,59 +1,21 @@
 <!DOCTYPE html>
-<html lang="pt-BR" xmlns:th="http://www.thymeleaf.org">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Camisa 10 - Santos | Entrar</title>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Barlow+Condensed:wght@700;800&display=swap">
-    <link rel="stylesheet" th:href="@{/css/style.css}">
-</head>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: cabeca('Entrar')}"></head>
 <body>
-    <header th:replace="~{fragments/cabecalhos :: cabecalho}"></header>
-    <main>
-        <section class="secao">
-            <h1>Entrar na Camisa 10</h1>
+<header th:replace="~{fragments :: topo}"></header>
 
-            <div class="aviso" th:if="${usuarioLogado != null}">
-                Você já está conectado como <strong th:text="${usuarioLogado.nome}">Usuário</strong>
-                (<span th:text="${usuarioLogado.perfil.descricao}">Perfil</span>).
-                <a th:if="${usuarioLogado.admin}" th:href="@{/admin}">Ir para o Painel Admin</a>
-                <a th:if="${usuarioLogado.torcedor}" th:href="@{/}">Ir para a Página Principal</a>
-                |
-                <a th:href="@{/sair}">Sair da conta atual</a>
-            </div>
+<main class="conteudo estreito">
+    <h1 class="titulo-pagina">Entrar na sua Conta</h1>
+    <form th:action="@{/entrar}" method="post" class="cartao-form">
+        <div th:if="${erro}" class="alerta-erro" th:text="${erro}"></div>
+        <input type="hidden" name="retorno" th:value="${retorno}">
+        <label>CPF ou e-mail <input type="text" name="login" required autofocus></label>
+        <label>Senha <input type="password" name="senha" required></label>
+        <button type="submit" class="botao botao-grande">Entrar</button>
+        <p class="nota">Ainda não é associado? <a th:href="@{/associar}">Associar a Torcida Camisa 10</a></p>
+    </form>
+</main>
 
-            <div class="cartao">
-                <div class="alerta alerta-erro" th:if="${erro}" th:text="${erro}"></div>
-                <div class="alerta alerta-sucesso" th:if="${sucesso}" th:text="${sucesso}"></div>
-
-                <form class="coluna" th:action="@{/entrar}" method="post">
-                    <label>
-                        Usuário
-                        <input type="text"
-                               name="usuario"
-                               autocomplete="username"
-                               placeholder="Digite seu usuário"
-                               th:value="${usuario}"
-                               required>
-                    </label>
-
-                    <label>
-                        Senha
-                        <input type="password"
-                               name="senha"
-                               autocomplete="current-password"
-                               placeholder="Digite sua senha"
-                               required>
-                    </label>
-
-                    <button type="submit" class="btn">Entrar</button>
-                </form>
-
-                <p class="links-aux">
-                    Ainda não tem conta? <a th:href="@{/criar-conta}"><strong>Criar uma conta</strong></a>
-                </p>
-            </div>
-        </section>
-    </main>
+<footer th:replace="~{fragments :: rodape}"></footer>
 </body>
 </html>

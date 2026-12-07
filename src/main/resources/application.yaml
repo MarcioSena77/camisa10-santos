@@ -1,0 +1,28 @@
+server:
+  port: ${PORT:8080}
+  servlet:
+    session:
+      tracking-modes: cookie
+
+spring:
+  application:
+    name: camisa10-santos
+  datasource:
+    platform: postgres
+    url: ${DATABASE_URL}
+    username: ${DATABASE_USERNAME}
+    password: ${DATABASE_PASSWORD}
+    driverClassName: org.postgresql.Driver
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 10MB
+  sql:
+    init:
+      mode: always
+      schema-locations: classpath:schema-postgresql.sql
+
+# Credenciais do administrador (defina ADMIN_USUARIO e ADMIN_SENHA no Render)
+admin:
+  usuario: ${ADMIN_USUARIO:admin}
+  senha: ${ADMIN_SENHA:camisa10admin}

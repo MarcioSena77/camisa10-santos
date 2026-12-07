@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: cabeca('Admin — Associados')}"></head>
+<body>
+<header th:replace="~{fragments :: topoAdmin('associados')}"></header>
+
+<main class="conteudo">
+    <h1 class="titulo-pagina">Associados</h1>
+    <div class="tabela-rolagem">
+    <table class="tabela">
+        <thead><tr><th>CPF</th><th>E-mail</th><th>Telefone</th><th>Endereço</th><th>Cadastro</th><th>Status</th><th>Ações</th></tr></thead>
+        <tbody>
+        <tr th:each="a : ${associados}">
+            <td th:text="${a.cpfFormatado}">000.000.000-00</td>
+            <td th:text="${a.email}">email</td>
+            <td th:text="${a.telefoneFormatado}">(00) 00000-0000</td>
+            <td th:text="${a.endereco} + ', ' + ${a.numero} + (${a.complemento != null and !a.complemento.isEmpty()} ? ' - ' + ${a.complemento} : '') + ' - ' + ${a.bairro} + ', ' + ${a.cidade} + '/' + ${a.estado} + ' - ' + ${a.pais}">Endereço</td>
+            <td th:text="${#temporals.format(a.dataCadastro, 'dd/MM/yyyy')}">01/01/2026</td>
+            <td><span class="status" th:classappend="${a.status.name() == 'ATIVO'} ? 'ok' : (${a.status.name() == 'RECUSADO'} ? 'no')" th:text="${a.status}">PENDENTE</span></td>
+            <td class="acoes-linha">
+                <form th:action="@{/admin/associado/{id}/status(id=${a.id})}" method="post">
+                    <button name="status" value="ATIVO" class="botao-link" th:if="${a.status.name() != 'ATIVO'}">Aprovar</button>
+                    <button name="status" value="RECUSADO" class="botao-link" th:if="${a.status.name() != 'RECUSADO'}">Recusar</button>
+                </form>
+            </td>
+        </tr>
+        </tbody>
+    </table>
+    </div>
+    <p th:if="${associados.isEmpty()}" class="vazio">Nenhum associado cadastrado.</p>
+</main>
+</body>
+</html>

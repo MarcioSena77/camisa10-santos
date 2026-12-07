@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: cabeca('Associar')}"></head>
+<body>
+<header th:replace="~{fragments :: topo}"></header>
+
+<main class="conteudo estreito">
+    <h1 class="titulo-pagina">Associar a Torcida Camisa 10</h1>
+
+    <!-- novalidate: as mensagens vem do servidor ("Não foram preenchidos todos os campos") -->
+    <form th:action="@{/associar}" method="post" th:object="${associado}" class="cartao-form" novalidate>
+        <div th:if="${erro}" class="alerta-erro" th:text="${erro}"></div>
+
+        <label>CPF <input type="text" name="cpf" th:value="*{cpf}" inputmode="numeric" maxlength="14" placeholder="000.000.000-00" data-mascara="cpf"></label>
+        <label>E-mail <input type="email" name="email" th:value="*{email}"></label>
+        <label>Senha (mínimo 8 caracteres) <input type="password" name="senha" minlength="8"></label>
+        <label>Telefone celular (DDD + 9 dígitos) <input type="text" name="telefone" th:value="*{telefone}" inputmode="numeric" maxlength="15" placeholder="(13) 99999-9999" data-mascara="telefone"></label>
+
+        <h3>Endereço</h3>
+        <label>País <input type="text" name="pais" th:value="*{pais}"></label>
+        <label>Endereço <input type="text" name="endereco" th:value="*{endereco}"></label>
+        <div class="linha-2">
+            <label>Número <input type="text" name="numero" th:value="*{numero}"></label>
+            <label>Complemento <input type="text" name="complemento" th:value="*{complemento}"></label>
+        </div>
+        <label>Bairro <input type="text" name="bairro" th:value="*{bairro}"></label>
+        <div class="linha-2">
+            <label>Estado
+                <select name="estado">
+                    <option value="">Selecione</option>
+                    <option th:each="e : ${estados}" th:value="${e.name()}" th:text="${e.nome}" th:selected="${associado.estado == e}">São Paulo</option>
+                </select>
+            </label>
+            <label>Cidade <input type="text" name="cidade" th:value="*{cidade}"></label>
+        </div>
+
+        <label class="termo">
+            <input type="checkbox" name="aceitouTermo" value="true" th:checked="*{aceitouTermo}">
+            <span>Estou ciente de que todo dia 10 do mês será feita a cobrança de R$ 15,00 ao associado para a manutenção da torcida organizada.</span>
+        </label>
+
+        <button type="submit" class="botao botao-grande">Enviar cadastro</button>
+    </form>
+</main>
+
+<!-- POP-UP de sucesso -->
+<div class="modal" id="modalSucesso" th:if="${sucesso}">
+    <div class="modal-caixa">
+        <p>Cadastro enviado! Aguardar atualizações via e-mail informado.</p>
+        <a th:href="@{/}" class="botao">OK</a>
+    </div>
+</div>
+
+<footer th:replace="~{fragments :: rodape}"></footer>
+<script th:src="@{/js/associar.js}"></script>
+</body>
+</html>

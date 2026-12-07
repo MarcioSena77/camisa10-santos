@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: cabeca('Admin — Principal')}"></head>
+<body>
+<header th:replace="~{fragments :: topoAdmin('principal')}"></header>
+
+<main class="conteudo">
+    <h1 class="titulo-pagina">Resumo</h1>
+    <div class="metricas">
+        <div class="metrica"><span>Vendas (total)</span><strong th:text="'R$ ' + ${#numbers.formatDecimal(totalVendas, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</strong></div>
+        <div class="metrica"><span>Pedidos</span><strong th:text="${qtdPedidos}">0</strong></div>
+        <div class="metrica"><span>Itens vendidos</span><strong th:text="${itensVendidos}">0</strong></div>
+        <div class="metrica"><span>Associados</span><strong th:text="${totalAssociados}">0</strong></div>
+        <div class="metrica"><span>Cadastros pendentes</span><strong th:text="${pendentes}">0</strong></div>
+        <div class="metrica"><span>Produtos</span><strong th:text="${totalProdutos}">0</strong></div>
+        <div class="metrica"><span>Estoque baixo (&lt; 20)</span><strong th:text="${estoqueBaixo}">0</strong></div>
+        <div class="metrica"><span>Esgotados</span><strong th:text="${esgotados}">0</strong></div>
+    </div>
+    <p class="nota">Para o detalhamento, use as abas <a th:href="@{/admin/produtos}">Produtos</a> e <a th:href="@{/admin/associados}">Associados</a>.</p>
+</main>
+</body>
+</html>

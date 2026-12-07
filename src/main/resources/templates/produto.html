@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: cabeca(${produto.nome})}"></head>
+<body>
+<header th:replace="~{fragments :: topo}"></header>
+
+<main class="conteudo detalhe">
+    <div class="detalhe-fotos">
+        <img th:src="@{${produto.imagemUrl}}" th:alt="${produto.nome}">
+        <img th:if="${produto.imagemVerso != null}" th:src="@{${produto.imagemVersoUrl}}" th:alt="${produto.nome} + ' (verso)'">
+    </div>
+    <div class="detalhe-info">
+        <a th:href="@{/loja}" class="voltar">&larr; Voltar para a loja</a>
+        <h1 th:text="${produto.nome}">Nome</h1>
+        <p class="preco preco-grande">R$ <span th:text="${#numbers.formatDecimal(produto.preco, 1, 'POINT', 2, 'COMMA')}">0,00</span></p>
+        <p th:text="${produto.descricao}">Descrição</p>
+
+        <!-- Regras de estoque -->
+        <p class="aviso-estoque" th:if="${produto.estoqueBaixo}" th:text="'Quantidade em estoque: ' + ${produto.estoque}">Quantidade em estoque: 19</p>
+        <p class="selo-indisponivel selo-grande" th:if="${!produto.disponivel}">Produto indisponível</p>
+
+        <form th:if="${produto.disponivel}" th:action="@{/carrinho/adicionar}" method="post" class="form-compra">
+            <input type="hidden" name="produtoId" th:value="${produto.id}">
+            <label>Quantidade
+                <input type="number" name="quantidade" value="1" min="1" th:max="${produto.estoque}">
+            </label>
+            <button type="submit" class="botao">Adicionar ao carrinho</button>
+        </form>
+        <button th:if="${!produto.disponivel}" class="botao" disabled>Compra bloqueada: sem estoque</button>
+    </div>
+</main>
+
+<footer th:replace="~{fragments :: rodape}"></footer>
+</body>
+</html>

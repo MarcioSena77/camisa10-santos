@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: cabeca('Compra confirmada')}"></head>
+<body>
+<header th:replace="~{fragments :: topo}"></header>
+
+<main class="conteudo estreito centro">
+    <h1 class="titulo-pagina">Compra confirmada!</h1>
+    <p>Pedido <strong th:text="'#' + ${pedido.id}">#1</strong> — <span th:text="${pedido.formaPagamento.descricao}">Pix</span></p>
+    <ul class="lista-resumo">
+        <li th:each="i : ${pedido.itens}">
+            <span th:text="${i.quantidade} + 'x ' + ${i.nomeProduto}">1x Camiseta</span>
+            <span th:text="'R$ ' + ${#numbers.formatDecimal(i.subtotal, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</span>
+        </li>
+    </ul>
+    <p class="total">Total: <strong th:text="'R$ ' + ${#numbers.formatDecimal(pedido.total, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</strong></p>
+    <a th:href="@{/loja}" class="botao">Voltar para a loja</a>
+</main>
+
+<footer th:replace="~{fragments :: rodape}"></footer>
+</body>
+</html>

@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments :: cabeca('Pagamento')}"></head>
+<body>
+<header th:replace="~{fragments :: topo}"></header>
+
+<main class="conteudo estreito">
+    <h1 class="titulo-pagina">Pagamento</h1>
+    <ul class="lista-resumo">
+        <li th:each="i : ${itens}">
+            <span th:text="${i.quantidade} + 'x ' + ${i.produto.nome}">1x Camiseta</span>
+            <span th:text="'R$ ' + ${#numbers.formatDecimal(i.subtotal, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</span>
+        </li>
+    </ul>
+    <p class="total">Total: <strong th:text="'R$ ' + ${#numbers.formatDecimal(total, 1, 'POINT', 2, 'COMMA')}">R$ 0,00</strong></p>
+
+    <form th:action="@{/pagamento}" method="post" class="cartao-form">
+        <h3>Forma de pagamento</h3>
+        <label class="opcao" th:each="f, st : ${formas}">
+            <input type="radio" name="formaPagamento" th:value="${f.name()}" th:checked="${st.first}">
+            <span th:text="${f.descricao}">Pix</span>
+        </label>
+        <button type="submit" class="botao botao-grande">Confirmar compra</button>
+        <p class="nota">Ambiente de demonstração: nenhum pagamento real é processado.</p>
+    </form>
+</main>
+
+<footer th:replace="~{fragments :: rodape}"></footer>
+</body>
+</html>
