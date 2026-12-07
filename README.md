@@ -1,6 +1,6 @@
 # Camisa 10 — Santos
 
-Site de relacionamento e e-commerce da Torcida Organizada Camisa 10. Feito em **Spring Boot + Thymeleaf + JdbcTemplate (DAO/Service) + PostgreSQL**, no mesmo padrão do projeto Cine-Latte.
+Site de relacionamento e e-commerce da Torcida Organizada Camisa 10. Feito em **Spring Boot + Thymeleaf + JdbcTemplate (DAO/Service) + PostgreSQL**.
 
 ## Estrutura
 - `models/`: POJOs (`Associado`, `Produto`, `Pedido`...), enums, DAOs (JdbcTemplate) e Services
